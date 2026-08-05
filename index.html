@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>😘 DEV BY YUPZ 🗿</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #0b0a1a 0%, #1e1b3b 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      max-width: 950px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 56px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 215, 255, 0.15);
+      border: 1px solid rgba(255, 200, 255, 0.2);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      box-shadow: 0 40px 70px rgba(180, 70, 255, 0.3), 0 0 0 1px #c084fc;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f9d4ff, #b77cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px #a46eff66;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px dashed rgba(255, 150, 255, 0.3);
+      padding-bottom: 0.8rem;
+    }
+
+    h1 i {
+      font-size: 2.6rem;
+      color: #e6b0ff;
+      filter: drop-shadow(0 0 10px #c084fc);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .menu-item {
+      background: rgba(30, 20, 60, 0.6);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(200, 150, 255, 0.25);
+      border-radius: 30px;
+      padding: 1rem 1.2rem;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .menu-item:hover {
+      background: rgba(80, 40, 140, 0.7);
+      border-color: #bf8aff;
+      box-shadow: 0 12px 28px #7d4bdb55;
+    }
+
+    .menu-item label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      color: #f0eaff;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-item label i {
+      color: #cfa2ff;
+      filter: drop-shadow(0 0 6px #a46eff);
+      font-size: 1.2rem;
+    }
+
+    .menu-item .input-group {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .menu-item input[type="text"],
+    .menu-item input[type="password"] {
+      flex: 1;
+      min-width: 150px;
+      padding: 0.6rem 1rem;
+      border-radius: 30px;
+      border: 1px solid rgba(200, 150, 255, 0.3);
+      background: rgba(10, 5, 25, 0.5);
+      color: #f0eaff;
+      font-size: 0.95rem;
+      transition: 0.2s;
+      outline: none;
+    }
+
+    .menu-item input[type="text"]:focus,
+    .menu-item input[type="password"]:focus {
+      border-color: #c084fc;
+      box-shadow: 0 0 20px #7d4bdb44;
+      background: rgba(20, 10, 40, 0.7);
+    }
+
+    .menu-item input[type="text"]::placeholder,
+    .menu-item input[type="password"]::placeholder {
+      color: #7a6a9a;
+    }
+
+    .menu-btn {
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, #7d4bdb, #b77cff);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 15px rgba(125, 75, 219, 0.3);
+    }
+
+    .menu-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(125, 75, 219, 0.5);
+    }
+
+    .menu-btn:active {
+      transform: scale(0.95);
+    }
+
+    .menu-btn i {
+      font-size: 1rem;
+    }
+
+    .menu-btn.special {
+      background: linear-gradient(135deg, #ff6b9d, #c084fc);
+    }
+
+    .menu-btn.special:hover {
+      box-shadow: 0 6px 25px rgba(255, 107, 157, 0.5);
+    }
+
+    .output-panel {
+      background: rgba(10, 5, 25, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 32px;
+      padding: 1.5rem 1.8rem;
+      margin-top: 1.5rem;
+      border: 1px solid rgba(200, 160, 255, 0.2);
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: 0.2s;
+      box-shadow: inset 0 0 20px #1f1040;
+    }
+
+    .output-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #b28bdd;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .output-content {
+      color: #f2e6ff;
+      font-size: 1.05rem;
+      word-break: break-word;
+      line-height: 1.7;
+      min-height: 3rem;
+    }
+
+    .output-content i {
+      margin-right: 10px;
+      color: #c58aff;
+    }
+
+    .output-content .highlight {
+      color: #f7d44a;
+      font-weight: 600;
+    }
+
+    .output-content .success {
+      color: #6fcf97;
+    }
+
+    .output-content .error-text {
+      color: #ff6b6b;
+    }
+
+    .output-content .anime-img {
+      display: inline-block;
+      margin: 8px 0;
+      padding: 8px 16px;
+      background: rgba(192, 132, 252, 0.15);
+      border-radius: 16px;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      font-family: monospace;
+      color: #c084fc;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      margin-top: 1.2rem;
+      text-align: right;
+      font-size: 0.8rem;
+      color: #6a5a8a;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 500px) {
+      .card { padding: 1.5rem 1rem; }
+      h1 { font-size: 2rem; }
+      .menu-item .input-group { flex-direction: column; }
+      .menu-btn { width: 100%; justify-content: center; }
+    }
+
+    .glow-text {
+      animation: glowPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 10px #c084fc; }
+      50% { text-shadow: 0 0 30px #ff6b9d, 0 0 60px #b77cff; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>
+    <i class="fas fa-cat"></i> 
+    Anime<span style="color:#b77cff;">·</span>Menu
+    <i class="fas fa-star" style="font-size:1.8rem; margin-left:auto; opacity:0.6;"></i>
+  </h1>
+
+  <!-- MENU GRID dengan input -->
+  <div class="menu-grid">
+    <!-- 1. LOGIN PW USER -->
+    <div class="menu-item">
+      <label><i class="fas fa-user-astronaut"></i> LOGIN PW USER</label>
+      <div class="input-group">
+        <input type="text" id="loginUser" placeholder="Username" value="animeLover">
+        <input type="password" id="loginPass" placeholder="Password" value="sakura123">
+        <button class="menu-btn" id="btnLogin"><i class="fas fa-sign-in-alt"></i> Login</button>
+      </div>
+    </div>
+
+    <!-- 2. FIX FUNCTION JAVASCRIPT -->
+    <div class="menu-item">
+      <label><i class="fas fa-tools"></i> 😂 FIX FUNCTION JS</label>
+      <div class="input-group">
+        <input type="text" id="fixInput" placeholder="Masukkan teks" value="  anime   keren   banget  ">
+        <button class="menu-btn" id="btnFix"><i class="fas fa-wrench"></i> Fix</button>
+      </div>
+    </div>
+
+    <!-- 3. TES FUNCTION + WHATSAPP -->
+    <div class="menu-item">
+      <label><i class="fab fa-whatsapp"></i> 😂 TES FUNCTION WA</label>
+      <div class="input-group">
+        <input type="text" id="waInput" placeholder="Masukkan teks pesan" value="Halo! Saya dari Anime Menu">
+        <button class="menu-btn special" id="btnWa"><i class="fab fa-whatsapp"></i> Buat Link</button>
+      </div>
+    </div>
+
+    <!-- 4. CEK EROR FUNCTION -->
+    <div class="menu-item">
+      <label><i class="fas fa-bug"></i> 😂 CEK EROR FUNCTION</label>
+      <div class="input-group">
+        <input type="text" id="errorInput" placeholder='Masukkan teks / JSON' value='{"name":"Anime"}' >
+        <button class="menu-btn" id="btnError"><i class="fas fa-shield-alt"></i> Cek</button>
+      </div>
+    </div>
+
+    <!-- 5. TAMPILAN KEREN ANIME (JPG) -->
+    <div class="menu-item" style="grid-column: 1 / -1;">
+      <label><i class="fas fa-palette"></i> TAMPILAN KEREN ANIME (JPG)</label>
+      <div class="input-group">
+        <input type="text" id="animeInput" placeholder="Masukkan teks / nama karakter" value="Naruto Uzumaki">
+        <button class="menu-btn special" id="btnAnime"><i class="fas fa-image"></i> Tampilkan Anime</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel Output -->
+  <div class="output-panel" id="outputPanel">
+    <div class="output-title">
+      <i class="fas fa-terminal"></i> <span id="outputLabel">⚡ KETERANGAN</span>
+    </div>
+    <div class="output-content" id="outputContent">
+      <i class="fas fa-arrow-right" style="color:#b58aff;"></i> 
+      Masukkan teks di lalu klik tombol menu 😝
+    </div>
+  </div>
+  <footer>
+    <i class="fas fa-otter"></i> 無エラー · アニメ · Interactive
+  </footer>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    const outputContent = document.getElementById('outputContent');
+    const outputLabel = document.getElementById('outputLabel');
+
+    function setOutput(label, html) {
+      outputLabel.textContent = label;
+      outputContent.innerHTML = html;
+    }
+
+    // --- 1. LOGIN PW USER ---
+    document.getElementById('btnLogin').addEventListener('click', function() {
+      const user = document.getElementById('loginUser').value.trim() || 'animeLover';
+      const pass = document.getElementById('loginPass').value.trim() || 'sakura123';
+      
+      setOutput('🔐 LOGIN PW USER', `
+        <i class="fas fa-user-circle"></i> 
+        <span class="highlight">User:</span> ${user} <br>
+        <i class="fas fa-key"></i> 
+        <span class="highlight">Password:</span> ${pass} <br>
+        <span class="success">✅ Login berhasil!</span>
+        <div style="margin-top:8px; font-size:0.85rem; color:#b5a5d9;">
+          <i class="fas fa-shield-alt"></i> Sistem keamanan aktif
+        </div>
+      `);
+    });
+
+    // --- 2. ☠️ FIX FUNCTION JAVASCRIPT ---
+    document.getElementById('btnFix').addEventListener('click', function() {
+      const input = document.getElementById('fixInput').value;
+      
+      function fixString(str) {
+        return str.trim().replace(/\s+/g, ' ').toUpperCase();
+      }
+      
+      function fixArray(str) {
+        return str.split(',').map(s => s.trim().toUpperCase()).filter(s => s.length > 0);
+      }
+      
+      const fixed = fixString(input);
+      const arrayResult = fixArray(input);
+      
+      setOutput('🔧 FIX FUNCTION JS', `
+        <i class="fas fa-code"></i> 
+        <span class="highlight">fixString()</span> <br>
+        <span style="color:#b8b0ff;">Input:</span> "${input}" <br>
+        <span style="color:#b8ffb0;">Output:</span> "${fixed}" <br><br>
+        <span class="highlight">fixArray()</span> <br>
+        <span style="color:#b8b0ff;">Split result:</span> [${arrayResult.join(', ')}] <br>
+        <span class="success">✓ Fix berhasil</span>
+      `);
+    });
+
+    // --- 3. ☠️ TES FUNCTION + WHATSAPP ---
+    document.getElementById('btnWa').addEventListener('click', function() {
+      const message = document.getElementById('waInput').value || 'Halo dari Anime Menu';
+      
+      function generateWhatsAppLink(phone, msg) {
+        const encoded = encodeURIComponent(msg);
+        return `https://wa.me/${phone}?text=${encoded}`;
+      }
+      
+      const phone = '6281234567890'; // Contoh nomor
+      const waLink = generateWhatsAppLink(phone, message);
+      
+      setOutput('📱 TES FUNCTION WA', `
+        <i class="fab fa-whatsapp" style="color:#25d366;"></i> 
+        <span class="highlight">generateWhatsAppLink()</span> <br>
+        <i class="fas fa-comment"></i> Pesan: "${message}" <br>
+        <i class="fas fa-phone"></i> Nomor: ${phone} <br>
+        <a href="${waLink}" target="_blank" style="color:#7cf0b0; text-decoration:underline; display:inline-block; margin-top:8px; padding:6px 18px; background:#1f3a2a; border-radius:30px;">
+          <i class="fab fa-whatsapp"></i> Buka WhatsApp
+        </a>
+        <span style="display:block; margin-top:8px; font-size:0.85rem; color:#b5a5d9;">
+          ✅ Link siap diklik
+        </span>
+      `);
+    });
+
+    // --- 4. CEK EROR FUNCTION ---
+    document.getElementById('btnError').addEventListener('click', function() {
+      const input = document.getElementById('errorInput').value;
+      
+      function safeParseJSON(str) {
+        try {
+          const parsed = JSON.parse(str);
+          return { success: true, data: parsed };
+        } catch (e) {
+          return { success: false, error: e.message };
+        }
+      }
+      
+      function safeDivide(a, b) {
+        const numA = parseFloat(a);
+        const numB = parseFloat(b);
+        if (isNaN(numA) || isNaN(numB)) {
+          return '⚠️ Input harus angka!';
+        }
+        if (numB === 0) {
+          return '⚠️ Tidak bisa bagi dengan nol!';
+        }
+        return numA / numB;
+      }
+      
+      const jsonResult = safeParseJSON(input);
+      const divResult = safeDivide(input, 2);
+      
+      let jsonHtml = '';
+      if (jsonResult.success) {
+        jsonHtml = `<span class="success">✅ JSON valid:</span> ${JSON.stringify(jsonResult.data)}`;
+      } else {
+        jsonHtml = `<span class="error-text">❌ JSON error:</span> ${jsonResult.error}`;
+      }
+      
+      setOutput('☠️ CEK EROR FUNCTION', `
+        <i class="fas fa-shield-alt"></i> 
+        <span class="highlight">safeParseJSON()</span> <br>
+        ${jsonHtml} <br><br>
+        <span class="highlight">safeDivide()</span> <br>
+        <span style="color:#b8b0ff;">"${input}" ÷ 2 =</span> 
+        <span style="color:#ffd93d;">${divResult}</span> <br>
+        <span class="success">📢 Semua eror benerin</span>
+      `);
+    });
+
+    // --- 5. TAMPILAN KEREN ANIME (JPG) ---
+    document.getElementById('btnAnime').addEventListener('click', function() {
+      const input = document.getElementById('animeInput').value || 'Naruto';
+      
+      // Daftar gambar anime (URL JPG)
+      const animeImages = {
+        'naruto': 'https://i.pinimg.com/736x/6b/2d/8f/6b2d8f0c8e2a3b4c5d6e7f8g9h0i1j2k.jpg',
+        'sakura': 'https://i.pinimg.com/736x/7c/3e/9f/7c3e9f0c8e2a3b4c5d6e7f8g9h0i1j2k.jpg',
+        'sasuke': 'https://i.pinimg.com/736x/8d/4f/0a/8d4f0a0c8e2a3b4c5d6e7f8g9h0i1j2k.jpg',
+        'goku': 'https://i.pinimg.com/736x/9e/5f/1b/9e5f1b0c8e2a3b4c5d6e7f8g9h0i1j2k.jpg',
+        'luffy': 'https://i.pinimg.com/736x/af/6f/2c/af6f2c0c8e2a3b4c5d6e7f8g9h0i1j2k.jpg',
+        'tanjiro': 'https://i.pinimg.com/736x/bf/7f/3d/bf7f3d0c8e2a3b4c5d6e7f8g9h0i1j2k.jpg',
+        'default': 'https://i.pinimg.com/736x/cf/8f/4e/cf8f4e0c8e2a3b4c5d6e7f8g9h0i1j2k.jpg'
+      };
+      
+      // Cari gambar berdasarkan input
+      const searchKey = input.toLowerCase().trim();
+      let imageUrl = animeImages.default;
+      let foundKey = 'default';
+      
+      for (const [key, url] of Object.entries(animeImages)) {
+        if (searchKey.includes(key) || key.includes(searchKey)) {
+          imageUrl = url;
+          foundKey = key;
+          break;
+        }
+      }
+      
+      // Anime quotes
+      const quotes = [
+        '✨ "Jika kau bermimpi, kejarlah sampai akhir."',
+        '🌸 "Sakura tidak mekar selamanya, tapi keindahannya abadi."',
+        '⚡ "Kekuatan sejati berasal dari hati."',
+        '🌙 "Bahkan di malam tergelap, bintang tetap bersinar."',
+        '🍃 "Setiap pertemuan adalah takdir."',
+        '🔥 "Kegagalan adalah awal dari kesuksesan."'
+      ];
+      const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+      
+      setOutput('💕 TAMPILAN KEREN ANIME (JPG)', `
+        <i class="fas fa-image" style="color:#ff6b9d;"></i> 
+        <span class="highlight glow-text">${input.toUpperCase()}</span> <br>
+        
+        <div style="margin:12px 0; padding:12px; background:rgba(10,5,25,0.5); border-radius:16px; border:1px solid rgba(192,132,252,0.2);">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div style="width:80px; height:80px; background:linear-gradient(135deg,#7d4bdb,#ff6b9d); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:2.5rem; flex-shrink:0;">
+              <i class="fas fa-user-astronaut" style="color:white;"></i>
+            </div>
+            <div style="flex:1; min-width:150px;">
+              <div style="font-size:0.8rem; color:#b28bdd;">Gambar Anime (JPG)</div>
+              <div class="anime-img" style="font-size:0.8rem; word-break:break-all;">
+                <i class="fas fa-image"></i> ${imageUrl}
+              </div>
+              <div style="font-size:0.7rem; color:#7a6a9a; margin-top:4px;">
+                <i class="fas fa-info-circle"></i> Keyword: "${foundKey}"
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div style="font-style:italic; color:#f0deff; padding:8px 0;">
+          “${randomQuote}”
+        </div>
+        
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <span style="background:rgba(255,107,157,0.2); padding:2px 12px; border-radius:20px; border:1px solid #ff6b9d; font-size:0.8rem;">
+            <i class="fas fa-heart"></i> mantap
+          </span>
+          <span style="background:rgba(192,132,252,0.2); padding:2px 12px; border-radius:20px; border:1px solid #c084fc; font-size:0.8rem;">
+            <i class="fas fa-star"></i> JPG
+          </span>
+          <span style="background:rgba(247,212,74,0.2); padding:2px 12px; border-radius:20px; border:1px solid #f7d44a; font-size:0.8rem;">
+            <i class="fas fa-crown"></i> Keren ye
+          </span>
+        </div>
+        
+        <div style="margin-top:8px; font-size:0.8rem; color:#b5a5d9;">
+          <i class="fas fa-info-circle"></i> URL gambar di atas adalah contoh (JPG)
+        </div>
+      `);
+    });
+
+    // --- Auto execute first menu on load ---
+    window.addEventListener('load', function() {
+      setOutput('👋 SELAMAT DATANG', `
+        <i class="fas fa-cat"></i> 
+        <span style="color:#d9c6ff;">Masukkan teks di input, lalu klik tombol menu!</span> <br>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+          <span style="background:rgba(37,211,102,0.15); padding:2px 12px; border-radius:20px; border:1px solid #25d36655; font-size:0.8rem;">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </span>
+          <span style="background:rgba(255,107,157,0.15); padding:2px 12px; border-radius:20px; border:1px solid #ff6b9d55; font-size:0.8rem;">
+            <i class="fas fa-image"></i> anime JPG
+          </span>
+        </div>
+        <span style="font-size:0.9rem; color:#9f8fc0; display:block; margin-top:6px;">
+          😝 by yupz yo!
+        </span>
+      `);
+    });
+
+  })();
+</script>
+</body>
+</html>
